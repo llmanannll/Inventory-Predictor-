@@ -1,6 +1,1 @@
-pandas
-numpy
-matplotlib
-scikit-learn
-statsmodels
-xgboost
+# Public synthetic notebook uses Python standard library only.

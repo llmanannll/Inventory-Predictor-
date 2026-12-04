@@ -1,37 +1,23 @@
-# Inventory Management  and Predictor
+# D-Reorder AI
 
-**An Integrated Framework for Demand-Driven, Risk-Aware Raw-Material Replenishment**
+A supplier-facing inventory decision-support prototype for BreakCage, developed for the Big Data Analytics programme at Goa Institute of Management.
 
-D-Reorder AI is a supplier-facing inventory decision-support application developed for BreakCage, a food and beverage brand. It helps procurement teams decide what to purchase, how much to purchase and when to order within an available budget.
+## Application
 
-## Application features
-
-* Inventory dashboard with editable stock, monthly usage, lead times, unit prices and minimum order quantities (MOQs).
-* Low, normal, high and historical-trend demand scenarios.
-* Three purchase strategies: Budget Saver, Balanced Order and Growth Ready.
-* Budget-constrained material recommendations and early-delivery warnings.
-* Downloadable purchase plans in CSV format and browser-local inventory storage.
-* Historical order trends, forecasting model evaluation and simulated replenishment policy comparisons.
-
-## Decision logic
-
-The planner estimates daily ingredient usage from monthly production assumptions and the selected demand scenario. It calculates purchase targets using current stock, supplier lead time, planned coverage, safety buffers and MOQs. A priority-based heuristic allocates the budget to materials at greater risk of shortage. The heuristic does not guarantee a globally optimal purchase plan.
+The original dashboard design is retained. Overview, Inventory and Purchase Plan form a separate illustrative 13-material budget planner. Sample stock, prices, MOQ and budget are editable; historical average procurement quantities are not inventory or MOQ. Model Insights contains the final six-ingredient premix research model and an interactive policy calculator.
 
 ## Research foundation
 
-The study uses 272 daily observations containing 726 aggregate Shopify orders from February–October 2026. Six forecasting methods were evaluated using a chronological holdout and rolling one-step-ahead predictions. Simple Exponential Smoothing achieved the lowest test MAE (1.196) and RMSE (1.582); XGBoost was the strongest machine-learning model.
+Product-level Shopify data is decomposed through SKU/bundle mappings and a founder-provided 20 g premix formulation. The three daily sachet-demand assumptions are Lower-bound (24.58), Coverage-adjusted (33.26), and Reported-day (35.68). They are not confidence intervals or guaranteed forecasts.
 
-The research separately compares fixed-periodic, conventional reorder-point and D-Reorder AI policies in a 90-day simulation. D-Reorder AI had the lowest simulated procurement expenditure under low demand, matched conventional ROP under base demand and did not dominate under high demand. These are illustrative simulation results, not measured business savings.
+Periodic Review checks every seven days; ROP checks daily; D-Reorder checks daily with a fixed buffer plus 100% of the additional lead-time-scaled scenario spread. The calculator follows the final simulation's scenario-specific forecast for all policies, common 14-day lead time, seven-day review period and 25% of monthly demand fixed buffer. Rates displayed in the notebook are rounded; calculator uses those rounded rates.
+
+Final notebook results use 90 days, six ingredients, 500 replications per scenario and paired system-wide comparisons. D-Reorder has higher fill rates and higher procurement expenditure in every scenario. Buffer sensitivity and paired results are included in research/.
 
 ## Run the application
 
-Open `index.html` in a modern browser, or run `python -m http.server 8000` from the project directory and visit `http://localhost:8000`. No API key or package installation is needed for the website. Run `node test.js` to execute the purchase-planner smoke tests (Node.js required).
+Open index.html in a browser, or serve the folder using `python -m http.server 8000`. Run `node test.js` with Node.js 22 to validate the budget planner and research policy accounting. The public synthetic notebook uses Python 3 standard library only and demonstrates policy mechanics; it does not reproduce private historical results. The original notebook and raw exports are excluded from the public package.
 
-## Data and limitations
+## Limitations
 
-The website uses embedded historical summaries and editable illustrative ingredient inputs. Aggregate order forecasting and ingredient planning remain separate: the website does not execute trained forecasting models or reproduce the research simulation. Prices, opening stock, MOQs and recipe-derived consumption require operational verification. The planner excludes inbound purchase orders, batch ageing, expiry waste, holding and shortage costs. Confidential source exports are not included; reproducing the original research requires authorized access to those exports. The original notebook must be reviewed and sanitized before public release.
-
-## Project team
-
-Manan Sharma, Aditya Sivasankar and Amit Khandare — PGDM Big Data Analytics, Goa Institute of Management.
-
+Synthetic IID bootstrap demand paths, illustrative 14-day common lead time, unresolved ingredient mappings, no verified inventory or outstanding purchase orders. MOQ, holding costs, shortage costs and spoilage are not modelled in the research simulation. Procurement expenditure is simulated order value, not total inventory cost or verified savings. The separate budget planner is a heuristic with sample MOQ constraints. Unconfirmed and potential ingredient mappings are conditional, not verified equivalents. Published formulation and aggregate results should be reviewed for business permission before public release.
