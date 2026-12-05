@@ -1,0 +1,102 @@
+==========================================================================================
+SECTION 4.57 — DIRECT PAIRED BUFFER COMPARISON
+==========================================================================================
+
+DIRECT FILL-RATE COMPARISON
+
+             scenario    comparison                 metric  mean_difference  \
+0   Coverage-adjusted   50% vs 100%  Fill-rate change (pp)            -0.12   
+5   Coverage-adjusted  150% vs 100%  Fill-rate change (pp)             0.10   
+10  Coverage-adjusted  200% vs 100%  Fill-rate change (pp)             0.17   
+15        Lower-bound   50% vs 100%  Fill-rate change (pp)            -0.14   
+20        Lower-bound  150% vs 100%  Fill-rate change (pp)             0.10   
+25        Lower-bound  200% vs 100%  Fill-rate change (pp)             0.17   
+30       Reported-day   50% vs 100%  Fill-rate change (pp)            -0.11   
+35       Reported-day  150% vs 100%  Fill-rate change (pp)             0.09   
+40       Reported-day  200% vs 100%  Fill-rate change (pp)             0.17   
+
+    ci_95_lower  ci_95_upper  replications  
+0         -0.14        -0.10           500  
+5          0.08         0.11           500  
+10         0.14         0.20           500  
+15        -0.17        -0.12           500  
+20         0.08         0.12           500  
+25         0.13         0.20           500  
+30        -0.13        -0.09           500  
+35         0.08         0.11           500  
+40         0.14         0.20           500  
+
+DIRECT INVENTORY AND PROCUREMENT TRADE-OFFS
+
+             scenario    comparison                          metric  \
+2   Coverage-adjusted   50% vs 100%  Stockout ingredient-day change   
+3   Coverage-adjusted   50% vs 100%   Average inventory change (kg)   
+4   Coverage-adjusted   50% vs 100%  Procurement spend change (INR)   
+7   Coverage-adjusted  150% vs 100%  Stockout ingredient-day change   
+8   Coverage-adjusted  150% vs 100%   Average inventory change (kg)   
+9   Coverage-adjusted  150% vs 100%  Procurement spend change (INR)   
+12  Coverage-adjusted  200% vs 100%  Stockout ingredient-day change   
+13  Coverage-adjusted  200% vs 100%   Average inventory change (kg)   
+14  Coverage-adjusted  200% vs 100%  Procurement spend change (INR)   
+17        Lower-bound   50% vs 100%  Stockout ingredient-day change   
+18        Lower-bound   50% vs 100%   Average inventory change (kg)   
+19        Lower-bound   50% vs 100%  Procurement spend change (INR)   
+22        Lower-bound  150% vs 100%  Stockout ingredient-day change   
+23        Lower-bound  150% vs 100%   Average inventory change (kg)   
+24        Lower-bound  150% vs 100%  Procurement spend change (INR)   
+27        Lower-bound  200% vs 100%  Stockout ingredient-day change   
+28        Lower-bound  200% vs 100%   Average inventory change (kg)   
+29        Lower-bound  200% vs 100%  Procurement spend change (INR)   
+32       Reported-day   50% vs 100%  Stockout ingredient-day change   
+33       Reported-day   50% vs 100%   Average inventory change (kg)   
+34       Reported-day   50% vs 100%  Procurement spend change (INR)   
+37       Reported-day  150% vs 100%  Stockout ingredient-day change   
+38       Reported-day  150% vs 100%   Average inventory change (kg)   
+39       Reported-day  150% vs 100%  Procurement spend change (INR)   
+42       Reported-day  200% vs 100%  Stockout ingredient-day change   
+43       Reported-day  200% vs 100%   Average inventory change (kg)   
+44       Reported-day  200% vs 100%  Procurement spend change (INR)   
+
+    mean_difference  ci_95_lower  ci_95_upper  replications  
+2              0.56         0.40         0.76           500  
+3             -0.27        -0.28        -0.27           500  
+4         -1,007.93    -1,117.32      -911.98           500  
+7             -0.55        -0.72        -0.40           500  
+8              0.28         0.27         0.28           500  
+9            931.61       836.33     1,039.55           500  
+12            -1.04        -1.31        -0.82           500  
+13             0.56         0.55         0.56           500  
+14         1,828.63     1,711.69     1,955.87           500  
+17             0.76         0.56         0.96           500  
+18            -0.27        -0.28        -0.27           500  
+19          -949.65    -1,043.07      -855.11           500  
+22            -0.64        -0.85        -0.44           500  
+23             0.28         0.28         0.28           500  
+24           899.53       853.89       954.44           500  
+27            -1.09        -1.37        -0.82           500  
+28             0.56         0.56         0.56           500  
+29         1,748.71     1,676.26     1,823.46           500  
+32             0.52         0.36         0.68           500  
+33            -0.27        -0.28        -0.27           500  
+34          -963.84    -1,073.94      -863.18           500  
+37            -0.47        -0.64        -0.32           500  
+38             0.28         0.27         0.28           500  
+39           978.66       876.07     1,097.60           500  
+42            -0.97        -1.22        -0.74           500  
+43             0.55         0.55         0.56           500  
+44         1,882.36     1,767.48     2,013.52           500  
+
+FILL-RATE INTERPRETATION
+Coverage-adjusted | 50% vs 100%: -0.1179 pp. Higher buffer produces a negative change.
+Coverage-adjusted | 150% vs 100%: 0.0956 pp. Higher buffer produces a positive improvement.
+Coverage-adjusted | 200% vs 100%: 0.1702 pp. Higher buffer produces a positive improvement.
+Lower-bound | 50% vs 100%: -0.1428 pp. Higher buffer produces a negative change.
+Lower-bound | 150% vs 100%: 0.1003 pp. Higher buffer produces a positive improvement.
+Lower-bound | 200% vs 100%: 0.1673 pp. Higher buffer produces a positive improvement.
+Reported-day | 50% vs 100%: -0.1117 pp. Higher buffer produces a negative change.
+Reported-day | 150% vs 100%: 0.0928 pp. Higher buffer produces a positive improvement.
+Reported-day | 200% vs 100%: 0.1685 pp. Higher buffer produces a positive improvement.
+
+Created:
+- direct_buffer_comparison
+- direct_buffer_comparison_vs_100pct.csv
