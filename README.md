@@ -16,7 +16,7 @@ Final notebook results use 90 days, six ingredients, 500 replications per scenar
 
 ## Run the application
 
-Open index.html in a browser, or serve the folder using `python -m http.server 8000`. Run `node test.js` with Node.js 22 to validate the budget planner and research policy accounting. The [public synthetic notebook](research/Research_Demo.ipynb) uses Python 3 standard library only and demonstrates policy mechanics; it does not reproduce private historical results. The original notebook and raw exports are excluded from the public package.
+Open index.html in a browser, or serve the folder using `python -m http.server 8000`. Run `node test.js` with Node.js 22 to validate the budget planner and research policy accounting. The [public synthetic notebook](/Research_Demo.ipynb) uses Python 3 standard library only and demonstrates policy mechanics; it does not reproduce private historical results. The original notebook and raw exports are excluded from the public package.
 
 ## Limitations
 
